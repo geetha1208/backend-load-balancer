@@ -26,6 +26,6 @@ Backends are checked with `GET {backend-base-url}/health` every 15 seconds. A 2x
 
 ## Render
 
-Deploy this repository as a Docker-based Web Service and create a Render PostgreSQL database in the same region. Configure `SPRING_DATASOURCE_URL` with a JDBC URL based on the database's internal host, port, and database name, plus `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD`. The service listens on Render's `PORT` (default `10000`).
+Deploy this repository as a Docker-based Web Service and create a Render PostgreSQL database in the same region. Configure `SPRING_DATASOURCE_URL` with the database's internal URL or a JDBC URL. PostgreSQL URLs beginning with `postgres://` or `postgresql://` are converted to JDBC format at startup; credentials embedded in those URLs are used unless `SPRING_DATASOURCE_USERNAME` or `SPRING_DATASOURCE_PASSWORD` is set explicitly. The service listens on Render's `PORT` (default `10000`).
 
 This demo has no authentication. Do not expose sensitive backends or use it as a production public proxy without adding access control and destination restrictions.
