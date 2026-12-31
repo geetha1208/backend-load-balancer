@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Backend load balancer</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+<main class="page">
+    <header class="page-header">
+        <div>
+            <p class="eyebrow">Traffic management</p>
+            <h1>Backend servers</h1>
+            <p class="subtitle">Register destinations and monitor health and traffic.</p>
+        </div>
+        <span class="brand-mark" aria-hidden="true">LB</span>
+    </header>
+
+    <section class="panel" aria-labelledby="register-heading">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Configuration</p>
+                <h2 id="register-heading">Add a backend</h2>
+            </div>
+        </div>
+        <form id="backend-form">
+            <label for="backend-url">Backend base URL</label>
+            <div class="form-row">
+                <input id="backend-url" name="url" type="url" maxlength="2048"
+                       placeholder="https://api.example.com" required>
+                <button class="button button-primary" type="submit">Add backend</button>
+            </div>
+            <p class="hint">The backend must respond with a 2xx status at <code>/health</code>.</p>
+        </form>
+    </section>
+
+    <section class="panel" aria-labelledby="server-heading">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Live status</p>
+                <h2 id="server-heading">Registered servers</h2>
+            </div>
+            <button id="refresh" class="button button-secondary" type="button">Refresh</button>
+        </div>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <ul id="backend-list" class="backend-list"></ul>
+        <p id="empty-state" class="empty-state" hidden>No backends registered yet.</p>
+    </section>
+
+    <p class="notice">Demo only: this public dashboard has no login. Do not register private or sensitive backends.</p>
+</main>
+</body>
+</html>
